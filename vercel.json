@@ -8,6 +8,11 @@
   ],
   "routes": [
     {
+      "src": "/busca-fotos(\\.html)?",
+      "status": 301,
+      "headers": { "Location": "/galeria.html" }
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }
