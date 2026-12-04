@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AMV Associacao dos Motoristas de Vacaria//Festa 2027//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:27-festa-dos-motoristas-2027@associacaodosmotoristas.com.br
+DTSTAMP:20261204T120000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270111
+SUMMARY:27ª Festa da Associação dos Motoristas de Vacaria
+LOCATION:Sede da AMV – Rua Francisco Ferreira Boeira\, Chácara das Palme
+ iras – Vacaria\, RS
+DESCRIPTION:A força que vem da estrada.\n\nSexta-feira – 08/01/2027\n20h
+ 30 – Jantar dançante. Cardápio: tortéi\, galeto\, pão e saladas. Ani
+ mação: Os Vacarianos\n\nSábado – 09/01/2027\n08h00 – Início do tor
+ neio de futebol\n12h00 – Almoço com churrasco\, maionese e saladas\nÀ 
+ tarde – Sequência do torneio de futebol e exposição de caminhões Fó
+ rmula Truck\nÀ noite – Jantar carreteiro com maionese e saladas\n\nDomi
+ ngo – 10/01/2027\n08h30 – Procissão motorizada (saída em frente à T
+ ransportes Cavalinho)\n11h00 – Missa campal no salão externo da sede\n1
+ 2h30 – Almoço com churrasco\, maionese e saladas\nÀ tarde – Final do
+  torneio de futebol\, sorteio de brindes e show de encerramento com Banda 
+ Barbarella\n\nProgramação e cartaz: https://www.associacaodosmotoristas.
+ com.br/festa-2027.html\nWhatsApp da AMV: (54) 99134-6099
+URL:https://www.associacaodosmotoristas.com.br/festa-2027.html
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,64 @@
+/* AMV – Acesso às fotos (captura-rainha-2025) */
+
+.captura [hidden] { display: none !important; }
+
+.captura { padding: clamp(28px, 5vw, 72px) 0 clamp(48px, 7vw, 96px); }
+.captura-grade { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) {
+  .captura-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 56px; }
+}
+
+/* coluna de apresentação */
+.captura-intro h1 { margin-bottom: 12px; }
+.captura-intro .lead { margin-bottom: 20px; }
+.captura-galeria {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--branco); border: 1px solid var(--divisoria); color: var(--tinta);
+}
+.captura-galeria .ico { color: var(--verde); }
+.captura-foto { margin-top: 32px; }
+.captura-foto img { aspect-ratio: 800 / 532; }
+@media (max-width: 899px) {
+  .captura-intro .lead { margin-bottom: 16px; }
+  .captura-foto { display: none; }
+}
+
+/* cartão do formulário */
+.captura-cartao {
+  padding: clamp(20px, 4vw, 32px);
+  border-top: 6px solid var(--verde);
+}
+.captura-form-titulo { font-size: var(--h3); font-weight: 700; margin: 0 0 6px; }
+.captura .erro-msg { margin: 0; }
+.captura .erro-msg .ico { width: 20px; height: 20px; }
+.captura-enviar { margin-top: 4px; }
+
+/* estados */
+.captura-enviando {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0 0;
+  font-weight: 700; color: var(--tinta);
+}
+.captura-giro {
+  width: 24px; height: 24px; flex: none; border-radius: 50%;
+  border: 3px solid var(--divisoria); border-top-color: var(--verde);
+  animation: captura-giro .8s linear infinite;
+}
+@keyframes captura-giro { to { transform: rotate(360deg); } }
+
+.captura-sucesso { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.captura-sucesso-ico {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--ok-fundo); color: var(--verde);
+}
+.captura-sucesso-ico .ico { width: 36px; height: 36px; stroke-width: 2.5; }
+.captura-sucesso .captura-form-titulo { margin: 0; }
+.captura-abrir { min-height: 64px; font-size: 20px; margin-top: 4px; }
+
+.captura-erro { margin-top: 20px; }
+.captura-erro-ico { color: var(--erro); margin-top: 2px; }
+.captura-erro-titulo { font-size: 22px; margin: 0 0 6px; }
+.captura-erro p { margin: 0 0 14px; }
+
+.captura-outras { margin: 20px 0 0; text-align: center; color: var(--tinta-2); }
+.captura-outras a { font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }

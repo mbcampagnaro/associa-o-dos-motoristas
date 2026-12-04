@@ -1,0 +1,45 @@
+/* AMV – Área do sócio: em breve (só esta página) */
+
+/* topo */
+.as-hero { padding: clamp(32px, 6vw, 80px) 0 clamp(40px, 6vw, 88px); border-bottom: 1px solid var(--divisoria); }
+.as-hero h1 { margin-bottom: 16px; }
+.as-nowrap { white-space: nowrap; }
+.as-hero .lead { margin-bottom: 12px; }
+.as-agora { color: var(--tinta); font-weight: 700; margin-bottom: 0; }
+.as-hero .btn .ico-whats, .as-contato .btn .ico-whats { width: 24px; height: 24px; }
+.as-ilustra svg { width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+
+/* o que vai ter */
+.as-recursos { list-style: none; padding: 0; margin: 0; }
+.as-recurso { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+.as-recurso h3 { margin-bottom: 6px; }
+.as-recurso p { margin: 0; color: var(--tinta-2); }
+.as-recurso-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--raio-cartao); background: var(--ok-fundo); color: var(--verde); }
+.as-recurso-ico .ico { width: 28px; height: 28px; }
+.as-nota-entrar { display: flex; gap: 12px; align-items: flex-start; margin: 28px 0 0; max-width: 46em; }
+.as-nota-entrar .ico { color: var(--verde); margin-top: 3px; }
+
+/* secretaria */
+.as-contato { display: flex; flex-direction: column; align-items: flex-start; }
+.as-contato h3 { margin-top: 16px; }
+.as-contato .botoes { margin-top: auto; padding-top: 8px; }
+.as-contato-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--raio-cartao); background: var(--ok-fundo); color: var(--verde); }
+.as-contato-ico .ico { width: 28px; height: 28px; }
+.as-contato-ico.as-ico-whats { background: var(--whats); color: var(--tinta); border: 2px solid var(--tinta); }
+.as-numero { font-family: var(--f-tit); font-weight: 700; font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+.as-horario { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+.as-horario .ico { color: var(--verde); }
+.as-dica { display: flex; gap: 12px; align-items: flex-start; margin: 24px 0 0; padding: 16px 18px; border-radius: var(--raio-cartao); background: var(--concreto); }
+.as-dica .ico { color: var(--ouro-texto); margin-top: 3px; }
+
+/* ainda não é sócio */
+.as-associe h2 { margin-bottom: 8px; }
+.as-preco { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; font-size: 20px; }
+.as-preco-valor { font-family: var(--f-tit); font-weight: 700; font-size: var(--preco); line-height: 1; color: var(--verde); }
+.as-associe-acoes { max-width: 420px; width: 100%; justify-self: end; }
+@media (max-width: 900px) {
+  .as-associe-acoes { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 600px) {
+  .as-hero .botoes .btn, .as-contato .botoes, .as-contato .botoes .btn { width: 100%; }
+}

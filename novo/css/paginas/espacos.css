@@ -1,0 +1,148 @@
+/* =========================================================================
+   AMV – página "Nossos espaços" (espacos.html)
+   Só o que não existe no site.css. Celular primeiro; desktop a partir de 960px.
+   ========================================================================= */
+
+/* ---------- topo ---------- */
+.esp-topo { padding-top: 16px; }
+
+.migalhas ol { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; font-size: 16px; color: var(--tinta-2); }
+.migalhas li { display: inline-flex; align-items: center; }
+.migalhas li + li::before { content: "›"; margin: 0 10px; color: var(--tinta-2); }
+.migalhas a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; }
+
+.esp-intro { display: grid; gap: 32px; align-items: center; }
+.esp-intro h1 { margin: 0 0 16px; max-width: 14em; line-height: 1.05; }
+.esp-intro .lead { margin-bottom: 24px; }
+.esp-intro .nota { margin: 16px 0 0; }
+.esp-fone { color: var(--tinta); white-space: nowrap; }
+.esp-local { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--divisoria); font-size: 16px; line-height: 1.5; color: var(--tinta-2); }
+.esp-local .ico { color: var(--verde); margin-top: 1px; }
+.esp-intro-foto img { aspect-ratio: 3 / 2; }
+
+/* botão de duas linhas (ação + "pelo WhatsApp") */
+.btn-2l { min-height: 64px; padding: 10px 22px; justify-content: flex-start; text-align: left; gap: 14px; }
+.btn-2l .ico-whats { width: 26px; height: 26px; }
+.btn-2l-texto { display: flex; flex-direction: column; align-items: flex-start; }
+.btn-sub { font-weight: 400; font-size: 16px; line-height: 1.3; color: var(--creme); }
+.btn .ico-whats { flex: none; }
+
+@media (max-width: 599px) {
+  .esp-botoes .btn { width: 100%; }
+}
+
+/* atalhos para os salões */
+.esp-ir { margin-top: 48px; }
+.esp-ir-tit { margin: 0 0 16px; font-weight: 700; font-size: 20px; line-height: 1.3; }
+
+/* ---------- seções dos salões ---------- */
+.esp-cabeca { margin-bottom: 28px; max-width: 46em; }
+.esp-cabeca h2 { margin: 0; }
+.esp-cabeca .lead { margin: 12px 0 0; }
+
+.esp-salao { display: grid; gap: 28px; align-items: center; }
+
+/* espaço da foto: ainda não há fotos dos salões */
+.esp-sem-foto {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  aspect-ratio: 3 / 2; padding: 24px; border-radius: var(--raio-cartao); text-align: center; color: var(--tinta-2);
+  background: var(--creme);
+  background-image: repeating-linear-gradient(45deg, rgba(74, 79, 82, .07) 0 12px, transparent 12px 24px);
+  border: 1px solid var(--divisoria);
+}
+.esp-ilustra { width: min(200px, 56%); height: auto; fill: none; stroke: var(--tinta-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.esp-sem-foto-tit { margin: 4px 0 0; font-weight: 700; font-size: 20px; line-height: 1.3; color: var(--tinta); }
+.esp-sem-foto-sub { margin: 0; font-size: 16px; line-height: 1.4; }
+.esp-selo { position: absolute; top: 16px; left: 16px; }
+
+.esp-salao-desc { margin: 0 0 20px; font-size: 20px; line-height: 1.55; }
+
+/* ficha de fatos do salão */
+.esp-fatos { margin: 0; padding: 4px 20px; background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.esp-fatos > div { position: relative; padding: 16px 0 16px 62px; min-height: 80px; display: flex; flex-direction: column; justify-content: center; }
+.esp-fatos > div + div { border-top: 1px solid var(--divisoria); }
+.esp-fatos dt { font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--tinta-2); }
+.esp-fatos dt .ico { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; padding: 11px; border-radius: var(--raio); background: var(--ok-fundo); color: var(--verde); }
+.esp-fatos dd { margin: 2px 0 0; font-family: var(--f-tit); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--tinta); }
+.esp-salao-info .nota { margin: 14px 0 0; }
+
+/* chamada para consultar o salão */
+.esp-cta {
+  margin-top: 32px; display: grid; gap: 24px; padding: 24px 20px;
+  background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao);
+}
+.esp-cta h3 { margin: 0 0 8px; }
+.esp-cta-texto > p { margin: 0; }
+.esp-msg { margin: 18px 0 0; }
+.esp-msg figcaption { margin-bottom: 8px; font-weight: 700; font-size: 16px; line-height: 1.4; color: var(--tinta-2); }
+.esp-msg blockquote { margin: 0; max-width: 600px; padding: 14px 18px; border-radius: 12px 12px 12px 4px; background: var(--ok-fundo); color: var(--tinta); line-height: 1.5; }
+.esp-cta-acoes { display: flex; flex-direction: column; gap: 12px; }
+.esp-cta-acoes .nota { margin: 0; }
+
+/* ---------- como funciona ---------- */
+.esp-como-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 32px; }
+.esp-como-cabeca > div:first-child { flex: 1 1 300px; }
+.esp-como-cabeca h2 { margin: 0; }
+.esp-porque { flex: 0 1 520px; display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.esp-porque .ico { color: var(--verde); margin-top: 3px; }
+.esp-porque p { margin: 0; color: var(--tinta-2); }
+.esp-porque strong { color: var(--tinta); }
+
+.esp-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.esp-passos li { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.esp-passos h3, .esp-passos p { margin: 0; }
+.esp-passos p { color: var(--tinta-2); }
+.esp-passos .link-seta { margin-top: auto; }
+.esp-passo-n {
+  display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--raio);
+  background: var(--verde); color: var(--branco); box-shadow: inset 0 0 0 4px var(--verde), inset 0 0 0 7px var(--branco);
+  font-family: var(--f-tit); font-weight: 700; font-size: 30px; line-height: 1;
+}
+
+#conteudo .link-seta { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* ---------- a sede também tem ---------- */
+.esp-estrutura { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.esp-estrutura li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.esp-estrutura strong { line-height: 1.35; }
+.esp-ico-caixa { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: var(--raio); background: var(--ok-fundo); color: var(--verde); }
+.esp-ico-caixa .ico { width: 28px; height: 28px; }
+
+@media (min-width: 640px) {
+  .esp-estrutura { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .esp-estrutura li { flex-direction: column; align-items: flex-start; padding: 22px; }
+}
+
+.esp-sede-rodape { margin-top: 24px; display: grid; gap: 16px; }
+.esp-onde { display: flex; align-items: flex-start; gap: 16px; padding: 24px 20px; background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.esp-onde h3 { margin: 0 0 6px; }
+.esp-onde p { margin: 0 0 4px; }
+.esp-socio { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; background: var(--creme); border-radius: var(--raio-cartao); }
+.esp-socio h3, .esp-socio p { margin: 0; }
+.esp-socio .btn { margin-top: 4px; }
+.esp-preco { color: var(--tinta); white-space: nowrap; }
+
+/* ---------- prefere falar pessoalmente? ---------- */
+.esp-pessoal-grade { display: grid; gap: 32px; align-items: center; }
+.esp-pessoal-texto h2 { margin: 0 0 12px; }
+.esp-pessoal-texto .lead { margin-bottom: 24px; }
+.esp-horario { display: flex; align-items: center; gap: 8px; }
+.esp-horario .ico { width: 20px; height: 20px; color: var(--verde); }
+.esp-pessoal-acoes { display: flex; flex-direction: column; gap: 12px; }
+.esp-pessoal-tit { margin: 0 0 4px; font-weight: 700; font-size: 20px; line-height: 1.3; }
+.esp-pessoal-acoes .ico-whats { width: 26px; height: 26px; }
+.esp-email { align-self: center; }
+
+/* ---------- desktop ---------- */
+@media (min-width: 960px) {
+  .esp-intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; }
+  .esp-salao { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; }
+  .esp-cta { grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: center; padding: 28px 32px; }
+  .esp-sede-rodape { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .esp-onde { padding: 24px; }
+  .esp-pessoal-grade { grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; }
+}
+
+/* links de mapa: a seta acompanha a última palavra quando o texto quebra */
+.esp-onde .link-seta { display: inline-block; padding: 10px 0; min-height: 48px; line-height: 1.5; }
+.esp-onde .link-seta .ico { display: inline-block; width: 20px; height: 20px; margin-left: 6px; vertical-align: -4px; }
