@@ -23,6 +23,10 @@
 .as-contato { display: flex; flex-direction: column; align-items: flex-start; }
 .as-contato h3 { margin-top: 16px; }
 .as-contato .botoes { margin-top: auto; padding-top: 8px; }
+/* "Como chegar": o espaço depois do texto oculto virava um item flex vazio que recebia o gap de 10px
+   e tirava o conteúdo do centro; o espaço entre ícone e texto volta pela margem do ícone */
+.as-contato .btn:has(> .visualmente-oculto) { gap: 0; }
+.as-contato .btn:has(> .visualmente-oculto) > .ico { margin-right: 10px; }
 .as-contato-ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--raio-cartao); background: var(--ok-fundo); color: var(--verde); }
 .as-contato-ico .ico { width: 28px; height: 28px; }
 .as-contato-ico.as-ico-whats { background: var(--whats); color: var(--tinta); border: 2px solid var(--tinta); }
@@ -38,8 +42,9 @@
 .as-preco-valor { font-family: var(--f-tit); font-weight: 700; font-size: var(--preco); line-height: 1; color: var(--verde); }
 .as-associe-acoes { max-width: 420px; width: 100%; justify-self: end; }
 @media (max-width: 900px) {
-  .as-associe-acoes { justify-self: stretch; max-width: none; }
+  .as-associe-acoes { justify-self: start; max-width: 420px; }
 }
 @media (max-width: 600px) {
-  .as-hero .botoes .btn, .as-contato .botoes, .as-contato .botoes .btn { width: 100%; }
+  .as-hero .botoes, .as-hero .botoes .btn, .as-contato .botoes, .as-contato .botoes .btn { width: 100%; }
+  .as-associe-acoes { max-width: none; }
 }

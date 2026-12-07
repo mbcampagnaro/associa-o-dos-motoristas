@@ -59,6 +59,16 @@
 .captura-erro-ico { color: var(--erro); margin-top: 2px; }
 .captura-erro-titulo { font-size: 22px; margin: 0 0 6px; }
 .captura-erro p { margin: 0 0 14px; }
+/* celular: ícone ao lado do título e o texto e o botão com a largura toda do aviso */
+@media (max-width: 560px) {
+  .captura-erro { display: block; }
+  .captura-erro-ico { float: left; margin: 2px 10px 0 0; }
+  .captura-erro .btn-whats { width: 100%; padding: 0 16px; }
+}
+@media (max-width: 359px) {
+  .captura-erro { padding-left: 12px; padding-right: 12px; }
+  .captura-erro .btn-whats { font-size: 16px; padding: 0 12px; }
+}
 
 .captura-outras { margin: 20px 0 0; text-align: center; color: var(--tinta-2); }
 .captura-outras a { font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }

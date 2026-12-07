@@ -103,12 +103,16 @@
 .ed-nome { font-family: var(--f-tit); font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--creme); }
 .ed-linha2 { display: flex; align-items: center; gap: 6px; margin-top: -10px; font-size: 16px; line-height: 1.4; color: var(--no-escuro); }
 .ed-linha2 .ico { width: 18px; height: 18px; }
-.ed-tags { display: flex; flex-wrap: wrap; gap: 6px 10px; }
-.ed-sel { display: none; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--dourado); }
+.ed-tags { position: relative; margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+/* "Selecionada" fica 6px abaixo do selo, no espaço entre as linhas da grade, sem mudar a altura do cartão */
+.ed-sel { display: none; position: absolute; left: 0; top: calc(100% + 6px); white-space: nowrap; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--dourado); }
 .ed-sel .ico { width: 18px; height: 18px; }
 .ed-moldura { display: none; position: absolute; inset: -8px; border: 4px solid var(--dourado); border-radius: 8px; pointer-events: none; }
 .ed[aria-current="true"] .ed-moldura { display: block; }
 .ed[aria-current="true"] .ed-sel { display: inline-flex; }
+/* parede em coluna única: "Selecionada" volta para o lado do selo */
+.parede-grade { container-type: inline-size; }
+@container (max-width: 339.98px) { .ed-sel { position: static; } }
 
 
 .ed-ajuda-caixa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 16px; border: 2px dashed var(--dourado); border-radius: 4px; text-align: center; }
@@ -121,7 +125,7 @@
 .eds-vazio p { color: var(--creme); }
 .eds-vazio .eds-vazio-tit { margin-bottom: 8px; font-family: var(--f-tit); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--branco); }
 
-.parede-nota { display: flex; align-items: flex-start; gap: 10px; margin: 36px 0 0; }
+.parede-nota { display: flex; align-items: flex-start; gap: 10px; margin: 40px 0 0; }
 .parede-nota .ico { margin-top: 3px; color: var(--dourado); }
 
 /* ---------- ficha da edição (painel) ---------- */
@@ -159,6 +163,10 @@ html:not(.js) .det + .det { border-top: 6px solid var(--verde-mata); }
 .det-sem-cartaz { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; border: 2px dashed var(--ouro-texto); border-radius: var(--raio-cartao); background: var(--creme); }
 .det-sem-cartaz p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--tinta-2); }
 .det-sem-cartaz .det-sem-tit { font-weight: 700; font-size: 20px; line-height: 1.35; color: var(--tinta); }
+/* botões da ficha: mesma regra em todas as edições. Enchem a caixa quando ela é estreita (celular e painel
+   lateral) e param em 340px, a largura do mesmo "Enviar pelo WhatsApp" na seção Ajude */
+.det-fotos > .btn, .det-sem-cartaz > .btn { align-self: stretch; max-width: 340px; }
+.det-corpo > .btn-bloco { max-width: 340px; }
 .btn .ico-whats { width: 24px; height: 24px; }
 
 .det-prog { border: 2px solid var(--tinta); border-radius: var(--raio); }
@@ -184,7 +192,7 @@ html:not(.js) .det + .det { border-top: 6px solid var(--verde-mata); }
 .det-info .ico { margin-top: 3px; }
 
 .det-nav { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid var(--divisoria); }
-.painel a.det-ir { flex: 1 1 150px; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 14px; border: 2px solid var(--tinta); border-radius: var(--raio); background: var(--branco); color: var(--tinta); text-decoration: none; }
+.painel a.det-ir { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 14px; border: 2px solid var(--tinta); border-radius: var(--raio); background: var(--branco); color: var(--tinta); text-decoration: none; }
 .painel a.det-ir:hover { background: var(--concreto); color: var(--tinta); }
 .det-ir > span { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
 .det-ir-antiga { text-align: right; }
@@ -217,6 +225,7 @@ html:not(.js) .det + .det { border-top: 6px solid var(--verde-mata); }
 .sob-lista dt { font-weight: 700; color: var(--ouro-texto); }
 .sob-lista dd { margin: 0; font-weight: 700; font-size: 20px; line-height: 1.4; }
 .sob-destaque .btn .ico { width: 20px; height: 20px; }
+@media (max-width: 600px) { .sob-destaque-txt > .btn { align-self: stretch; } }
 .sob-grade { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .sob { padding: 20px; border: 1px solid var(--divisoria); border-radius: var(--raio-cartao); background: var(--branco); }
 .sob h3 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--verde-mata); }
@@ -239,6 +248,12 @@ html:not(.js) .det + .det { border-top: 6px solid var(--verde-mata); }
 .ajude-acao { flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .ajude-acao .btn { min-height: 60px; }
 .ajude-acao .nota a { font-weight: 700; }
+/* quando a ação cai para baixo do texto e o escudo "?" está ao lado do texto, a ação alinha com a coluna do
+   texto: 84px do .esc-grande + 28px de espaço. 492px = escudo + espaço + 380px de texto; 956px = 560 + 56 + 340 */
+.ajude { container-type: inline-size; }
+@container (min-width: 492px) and (max-width: 955.98px) {
+  .ajude-acao { margin-left: 112px; }
+}
 
 /* ---------- celular ---------- */
 @media (max-width: 600px) {
@@ -270,4 +285,16 @@ html:not(.js) .det + .det { border-top: 6px solid var(--verde-mata); }
   .sob { padding: 16px 18px; }
   .sob dl { gap: 6px; }
   .sob dl div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+}
+/* celular: botões da ficha com a largura toda da coluna */
+@media (max-width: 600px) {
+  .det-fotos > .btn, .det-sem-cartaz > .btn, .det-corpo > .btn-bloco { max-width: none; }
+}
+@media (max-width: 380px) {
+  .det-sem-cartaz { padding: 18px 12px; }
+  .det-sem-cartaz > .btn { padding: 0 14px; }
+}
+/* celular estreito: escudo em cima do texto no cartão "Próxima parada", botão em 1 linha */
+@media (max-width: 389.98px) {
+  .proxima { flex-direction: column; gap: 12px; }
 }

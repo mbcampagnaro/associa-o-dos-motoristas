@@ -72,7 +72,7 @@
 .ss-comp-topo { display: flex; align-items: center; gap: 14px; }
 .ss-comp-topo .sobretitulo { margin: 0; }
 .ss-comp-cond { padding-top: 14px; border-top: 1px solid var(--divisoria); font-size: 16px; color: var(--tinta-2); }
-.ss-comp .btn { margin-top: auto; }
+.ss-comp .ss-comp-cond { margin-top: auto; }
 .ss-comp-breve { border: 2px dashed var(--borda-campo); background: var(--branco); }
 .ss-comp-breve p { color: var(--tinta-2); }
 .ss-ico-tracejado { background: var(--branco); border: 2px dashed var(--borda-campo); color: var(--tinta-2); }
@@ -90,7 +90,7 @@
 
 /* ---------- cadastro ---------- */
 .ss-cadastro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
-.ss-form-cartao { flex: 1.7 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 4vw, 40px); background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
+.ss-form-cartao { flex: 4 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 4vw, 40px); background: var(--branco); border: 2px solid var(--divisoria); border-radius: var(--raio-cartao); }
 .ss-form-cartao h2 { margin: 0; }
 .ss-form-intro { margin: 12px 0 0; max-width: 620px; }
 .ss-aviso p { margin: 0; }
@@ -128,14 +128,25 @@
 
 .ss-enviar { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 @media (max-width: 560px) {
-  .ss-enviar .btn { width: 100%; }
+  .ss-enviar .btn,
+  .ss-faq-cab .btn { width: 100%; }
+  .ss-btn-grande { padding-left: 22px; padding-right: 22px; }
+  .ss-lat-cartao .btn-bloco { padding-left: 12px; padding-right: 12px; }
+  /* rótulo que não cabe ao lado do ícone: o ícone sobe e tudo fica centrado, sem texto colado na borda */
+  .ss-enviar .btn,
+  .ss-lat-cartao .btn-bloco,
+  .ss-sucesso .btn { flex-wrap: wrap; row-gap: 4px; padding-top: 8px; padding-bottom: 8px; text-wrap: balance; }
 }
 
 /* lateral */
-.ss-lateral { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ss-lateral { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .ss-lat-cartao { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 3vw, 28px); background: var(--branco); border: 1px solid var(--divisoria); border-radius: var(--raio-cartao); }
 .ss-lat-cartao h3, .ss-lat-cartao p { margin: 0; }
 .ss-lat-cartao .link-seta { align-self: flex-start; }
+/* lateral empilhada embaixo do formulário: botão com a largura do texto, como o "Enviar pelo WhatsApp" acima */
+@media (min-width: 561px) and (max-width: 999px) {
+  .ss-lat-cartao .btn-bloco { width: auto; align-self: flex-start; }
+}
 .ss-lat-mensal { border: 2px solid var(--verde); }
 .ss-preco-menor { margin: 0; }
 .ss-preco-menor strong { font-size: var(--preco); }

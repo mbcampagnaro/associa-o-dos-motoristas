@@ -60,10 +60,27 @@
 .contagem-festa[hidden] { display: none; }
 
 .festa-botoes .btn { min-height: 56px; }
+.festa-hero-texto { container-type: inline-size; }
+/* quando os 3 botões do topo não cabem numa linha: o principal ocupa a linha de cima e os outros dois dividem a de baixo */
+@container (max-width: 747.98px) {
+  .festa-botoes > .btn-destaque { flex-basis: 100%; }
+}
+/* celular estreito: escudo menor ao lado do sobretítulo e o título com a largura toda (sem "27ª" sozinho na linha) */
+@container (max-width: 519.98px) {
+  .festa-titulo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 14px; }
+  .festa-titulo-txt { display: contents; }
+  .festa-titulo .sobretitulo { margin: 0; }
+  .festa-titulo h1 { grid-column: 1 / -1; }
+  .escudo-ed { width: 56px; height: 65px; padding-bottom: 8px; }
+  .escudo-ed span { font-size: 22px; }
+}
 .festa-hero-texto > .festa-nota { margin-top: -12px; max-width: 40em; }
 @media (max-width: 599px) {
   main .botoes { width: 100%; }
-  main .botoes .btn { width: 100%; }
+  main .botoes .btn,
+  .sob-cabeca > .btn,
+  .chegar-info > .btn,
+  .faq-lado > .btn { width: 100%; }
 }
 
 .festa-cartaz { margin: 0; width: 100%; max-width: 380px; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -74,8 +91,8 @@
 .cartaz-dica .ico { width: 20px; height: 20px; }
 
 /* ---------- cartaz: baixar e compartilhar ---------- */
-.baixar { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
-.baixar li { display: flex; }
+.baixar { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.baixar li { display: flex; flex: 1 1 380px; min-width: 0; }
 .baixar a {
   flex: 1; display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 16px 20px;
   border: 2px solid var(--tinta); border-radius: var(--raio); background: var(--branco); color: var(--tinta); text-decoration: none;
@@ -85,6 +102,7 @@
 .baixar-txt { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
 .baixar-tit { font-weight: 700; font-size: 18px; line-height: 1.3; }
 .baixar-sub { font-size: 16px; line-height: 1.4; color: var(--tinta-2); }
+.baixar-tit, .baixar-sub { text-wrap: balance; }
 .baixar a.baixar-whats { background: var(--whats); }
 .baixar a.baixar-whats:hover { background: #1FBF5B; }
 .baixar-whats .baixar-sub { color: var(--tinta); }
@@ -134,6 +152,13 @@
 .ativ-tags { flex: 0 0 auto; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ativ-tags .tag-ativ { min-height: 32px; }
 .ativ .link-seta { font-size: 17px; text-underline-offset: 4px; }
+/* o link tem 48px de altura com o texto centrado: tira a sobra para a tag abaixo não ficar solta */
+.ativ-texto .link-seta { margin-bottom: -10px; }
+/* tags de tipo: a decisão "ao lado ou abaixo do texto" vale para a lista inteira, não para cada linha */
+.dia-lista { container-type: inline-size; }
+@container (max-width: 719px) {
+  .ativ-texto { flex-basis: 100%; }
+}
 
 @media (max-width: 599px) {
   .dia { padding-top: 28px; }
@@ -228,10 +253,17 @@
 
 /* ---------- perguntas ---------- */
 .faq-grade { display: grid; gap: 32px 64px; align-items: start; }
-@media (min-width: 900px) { .faq-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+@media (min-width: 900px) { .faq-grade { grid-template-columns: minmax(360px, 1fr) minmax(0, 2fr); } }
 .faq-lado { display: flex; flex-direction: column; align-items: flex-start; }
 .faq-lado h2 { margin-bottom: 12px; }
 .faq-lado p { margin-bottom: 20px; }
+@media (max-width: 389px) {
+  .faq-lado > .btn { padding: 0 12px; gap: 8px; }
+}
+@media (max-width: 359px) {
+  .faq-lado > .btn { display: block; padding-top: 11px; padding-bottom: 11px; }
+  .faq-lado > .btn .ico-whats { display: inline-block; vertical-align: middle; margin: -3px 8px 0 0; }
+}
 .faq { border-top: 2px solid var(--tinta); }
 .faq summary { min-height: 64px; }
 .faq .resposta { padding-right: 40px; }
@@ -257,3 +289,12 @@
 .cartaz-dialogo .botoes { justify-content: center; }
 .cartaz-dialogo :focus-visible { outline-color: var(--dourado); box-shadow: none; }
 html:has(.cartaz-dialogo[open]) { overflow: hidden; }
+/* celular muito estreito: rótulos dos botões em 1 linha */
+@media (max-width: 359px) {
+  main .btn { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .chegar-info { padding: 20px; }
+}
+/* celular: as tags de tipo podem quebrar linha em vez de passar da borda */
+@media (max-width: 599px) {
+  .ativ-tags { flex-shrink: 1; min-width: 0; }
+}

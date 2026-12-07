@@ -113,6 +113,13 @@ main:focus { outline: none; }
 .btn-bloco { width: 100%; }
 .btn[aria-disabled="true"], .btn:disabled { background: var(--concreto); border-color: var(--concreto); color: var(--tinta-3); cursor: not-allowed; }
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+/* Grupo de botões: quando cabem numa linha, o grupo tem a largura exata deles e nada estica;
+   quando quebram, cada linha ocupa a mesma largura (pilha sem degrau na borda direita).
+   Navegador sem fit-content fica como antes. */
+@supports (width: fit-content) {
+  .botoes { width: fit-content; max-width: 100%; }
+  .botoes > .btn { flex-grow: 1; }
+}
 .link-seta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; }
 
 /* ---------- cabeçalho ---------- */
@@ -137,22 +144,37 @@ main:focus { outline: none; }
 .nav-principal a[aria-current="page"] { color: var(--verde); border-bottom-color: var(--verde); }
 .so-celular { display: none; }
 
+.marca-curta { display: none; }
 @media (max-width: 900px) {
-  .marca img { width: 48px; height: 48px; }
-  .marca-nome { font-size: 18px; }
+  /* cabeçalho compacto no celular: uma linha só, sem quebrar os botões */
+  .cab-topo { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+  .marca { gap: 10px; }
+  .marca img { width: 44px; height: 44px; }
+  .marca-nome { font-size: 17px; }
   .so-desktop { display: none !important; }
   .so-celular { display: block; }
-  .btn-menu { display: inline-flex; padding: 0 14px; }
-  .cab-acoes .btn-pri { padding: 0 16px; }
+  .cab-acoes { gap: 8px; }
+  .cab-acoes .btn { min-height: 44px; font-size: 16px; white-space: nowrap; }
+  .cab-acoes .btn-pri { padding: 0 14px; }
+  .btn-menu { display: inline-flex; padding: 0 12px; gap: 8px; }
   .nav-principal { display: none; border-top: 1px solid var(--divisoria); }
   .nav-principal.aberto { display: block; }
-  .nav-principal ul { flex-direction: column; gap: 0; padding-top: 8px; padding-bottom: 16px; }
+  .nav-principal ul { flex-direction: column; gap: 0; padding-top: 4px; padding-bottom: 8px; }
   .nav-principal li + li { border-top: 1px solid var(--divisoria); }
-  .nav-principal a { width: 100%; min-height: 56px; padding: 0; border-bottom: 0; font-size: 20px; }
+  .nav-principal a { width: 100%; min-height: 48px; padding: 0; border-bottom: 0; font-size: 18px; }
   .nav-principal a[aria-current="page"] { border-left: 4px solid var(--verde); padding-left: 12px; }
 }
-@media (max-width: 400px) {
-  .marca-nome { display: none; }
+@media (max-width: 560px) {
+  .cab-topo { padding-top: 8px; padding-bottom: 8px; }
+  .marca img { width: 40px; height: 40px; }
+  .marca-longa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .marca-curta { display: inline; font-size: 24px; letter-spacing: .02em; }
+  .btn-menu { width: 44px; padding: 0; }
+  .btn-menu .rotulo-menu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* tablet: "Menu" e "Fechar" com a mesma largura, para "Associe-se" não pular ao abrir o menu */
+@media (min-width: 561px) and (max-width: 900px) {
+  .btn-menu { min-width: 112px; }
 }
 
 /* ---------- seções ---------- */
@@ -182,9 +204,11 @@ main:focus { outline: none; }
 
 /* ---------- placa de atalho ---------- */
 .placas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); list-style: none; padding: 0; margin: 0; }
+/* conteúdo preso no topo: com subtítulo de 1 linha fica no mesmo lugar de antes (29px = (112 - 54) / 2),
+   e o título não sobe quando o subtítulo de uma placa vizinha quebra */
 .placa {
-  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  min-height: 112px; height: 100%; padding: 20px 64px 20px 24px; border-radius: var(--raio);
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
+  min-height: 112px; height: 100%; padding: 29px 64px 20px 24px; border-radius: var(--raio);
   background: var(--verde); color: var(--branco); text-decoration: none;
   box-shadow: inset 0 0 0 4px var(--verde), inset 0 0 0 7px var(--branco);
 }
@@ -305,7 +329,7 @@ main:focus { outline: none; }
   font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.22);
 }
 .whats-flutuante:hover { background: #1FBF5B; color: var(--tinta); }
-.ico-whats { width: 28px; height: 28px; fill: currentColor; }
+.ico-whats { width: 28px; height: 28px; fill: currentColor; flex: none; }
 .sem-whats .whats-flutuante { display: none; }
 
 /* ---------- utilidades ---------- */
